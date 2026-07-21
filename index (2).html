@@ -1,0 +1,745 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TK Negeri 23 Buton - Desa Kaongkeongkea</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts: Plus Jakarta Sans & Fredoka -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Plus Jakarta Sans', 'sans-serif'],
+                        display: ['Fredoka', 'cursive'],
+                    },
+                    colors: {
+                        brand: {
+                            blue: '#0284c7',
+                            sky: '#0284c7',
+                            lightBlue: '#e0f2fe',
+                            yellow: '#f59e0b',
+                            red: '#ef4444',
+                            green: '#10b981',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .bg-pattern {
+            background-color: #f8fafc;
+            background-image: radial-gradient(#38bdf8 0.75px, transparent 0.75px), radial-gradient(#38bdf8 0.75px, #f8fafc 0.75px);
+            background-size: 30px 30px;
+            background-position: 0 0,15px 15px;
+            background-opacity: 0.2;
+        }
+    </style>
+</head>
+<body class="font-sans bg-slate-50 text-slate-800 antialiased selection:bg-sky-200 selection:text-sky-900">
+
+    <!-- Top Bar Info -->
+    <div class="bg-sky-700 text-white text-xs md:text-sm py-2 px-4 shadow-sm">
+        <div class="max-w-7xl mx-auto flex flex-col sm:flex-row justify-between items-center gap-2">
+            <div class="flex items-center gap-4">
+                <span class="flex items-center gap-1.5"><i class="fa-solid fa-location-dot text-amber-300"></i> Jl. Poros Baubau - Pasarwajo, Desa Kaongkeongkea</span>
+            </div>
+            <div class="flex items-center gap-4">
+                <span class="flex items-center gap-1.5"><i class="fa-solid fa-school text-amber-300"></i> Kec. Pasarwajo, Kab. Buton</span>
+                <span class="hidden md:inline">|</span>
+                <a href="#ppdb" class="bg-amber-400 hover:bg-amber-300 text-slate-900 font-bold px-2.5 py-0.5 rounded-full text-xs transition">PPDB Online</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Navigation Header -->
+    <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md shadow-md border-b border-sky-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- Logo & School Name -->
+                <a href="#" class="flex items-center gap-3 group">
+                    <div class="w-12 h-12 bg-gradient-to-tr from-sky-600 to-blue-500 rounded-2xl flex items-center justify-center text-white shadow-md shadow-sky-200 group-hover:scale-105 transition transform">
+                        <i class="fa-solid fa-child-reaching text-2xl"></i>
+                    </div>
+                    <div>
+                        <span class="font-display font-bold text-xl sm:text-2xl text-slate-900 block leading-none">TK NEGERI 23 BUTON</span>
+                        <span class="text-xs font-semibold text-sky-600 tracking-wider uppercase">Desa Kaongkeongkea - Pasarwajo</span>
+                    </div>
+                </a>
+
+                <!-- Desktop Menu -->
+                <nav class="hidden md:flex items-center gap-8 font-medium text-slate-600">
+                    <a href="#beranda" class="hover:text-sky-600 transition">Beranda</a>
+                    <a href="#profil" class="hover:text-sky-600 transition">Profil</a>
+                    <a href="#kegiatan" class="hover:text-sky-600 transition">Galeri Kegiatan</a>
+                    <a href="#keunggulan" class="hover:text-sky-600 transition">Keunggulan</a>
+                    <a href="#kontak" class="hover:text-sky-600 transition">Kontak</a>
+                    <a href="#ppdb" class="bg-sky-600 hover:bg-sky-700 text-white font-semibold px-5 py-2.5 rounded-xl shadow-md shadow-sky-200 transition transform hover:-translate-y-0.5 flex items-center gap-2">
+                        <i class="fa-solid fa-file-pen"></i> Pendaftaran
+                    </a>
+                </nav>
+
+                <!-- Mobile Menu Button -->
+                <button id="mobileMenuBtn" class="md:hidden p-2 rounded-lg text-slate-600 hover:bg-slate-100 focus:outline-none">
+                    <i class="fa-solid fa-bars text-2xl"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Menu Nav -->
+        <div id="mobileMenu" class="hidden md:hidden bg-white border-b border-slate-200 px-4 pt-2 pb-6 space-y-3">
+            <a href="#beranda" class="block py-2 text-slate-700 hover:text-sky-600 font-medium">Beranda</a>
+            <a href="#profil" class="block py-2 text-slate-700 hover:text-sky-600 font-medium">Profil</a>
+            <a href="#kegiatan" class="block py-2 text-slate-700 hover:text-sky-600 font-medium">Galeri Kegiatan</a>
+            <a href="#keunggulan" class="block py-2 text-slate-700 hover:text-sky-600 font-medium">Keunggulan</a>
+            <a href="#kontak" class="block py-2 text-slate-700 hover:text-sky-600 font-medium">Kontak</a>
+            <a href="#ppdb" class="block w-full text-center bg-sky-600 text-white font-semibold py-3 rounded-xl shadow-sm">Pendaftaran Online (PPDB)</a>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="beranda" class="relative overflow-hidden bg-gradient-to-b from-sky-50 via-white to-slate-50 py-12 lg:py-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid lg:grid-cols-12 gap-12 items-center">
+                
+                <!-- Left Text Content -->
+                <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
+                    <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-sky-100 text-sky-800 font-semibold text-xs sm:text-sm shadow-sm border border-sky-200">
+                        <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse"></span>
+                        Pendaftaran Murid Baru (PPDB) Telah Dibuka!
+                    </div>
+                    
+                    <h1 class="font-display font-extrabold text-3xl sm:text-5xl lg:text-6xl text-slate-900 leading-tight">
+                        Menyiapkan Generasi <span class="text-sky-600 underline decoration-amber-400 decoration-wavy decoration-2">Cerdas</span>, Ceria, & Berakhlak Mulia
+                    </h1>
+                    
+                    <p class="text-slate-600 text-base sm:text-lg leading-relaxed max-w-2xl mx-auto lg:mx-0">
+                        Selamat datang di <strong>TK Negeri 23 Buton</strong>. Kami berkomitmen menyediakan lingkungan belajar PAUD yang aman, asri, penuh kegembiraan, dan didukung fasilitas pembelajaran modern untuk tumbuh kembang optimal putra-putri Anda.
+                    </p>
+
+                    <!-- Key Badges -->
+                    <div class="pt-2 flex flex-wrap justify-center lg:justify-start gap-4 text-xs sm:text-sm font-semibold text-slate-700">
+                        <span class="flex items-center gap-2 bg-white px-3 py-2 rounded-xl border border-slate-200 shadow-sm"><i class="fa-solid fa-circle-check text-emerald-500"></i> Lingkungan Asri & Aman</span>
+                        <span class="flex items-center gap-2 bg-white px-3 py-2 rounded-xl border border-slate-200 shadow-sm"><i class="fa-solid fa-circle-check text-amber-500"></i> Alat Peraga Edukatif (APE)</span>
+                        <span class="flex items-center gap-2 bg-white px-3 py-2 rounded-xl border border-slate-200 shadow-sm"><i class="fa-solid fa-circle-check text-sky-500"></i> Pembentukan Karakter</span>
+                    </div>
+
+                    <!-- Call To Actions -->
+                    <div class="pt-4 flex flex-col sm:flex-row gap-4 justify-center lg:justify-start">
+                        <a href="#ppdb" class="bg-amber-500 hover:bg-amber-600 text-slate-900 font-bold px-8 py-4 rounded-2xl shadow-lg shadow-amber-200 transition transform hover:-translate-y-1 flex items-center justify-center gap-3 text-base">
+                            <i class="fa-solid fa-paper-plane"></i> Daftar Sekarang via Google Form
+                        </a>
+                        <a href="#kegiatan" class="bg-white hover:bg-slate-50 text-slate-800 border-2 border-slate-200 font-semibold px-6 py-4 rounded-2xl shadow-sm transition flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-images text-sky-600"></i> Lihat Galeri Kegiatan
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Right Hero Image Cards Container -->
+                <div class="lg:col-span-5 relative">
+                    <div class="relative mx-auto max-w-md lg:max-w-none">
+                        <!-- Main Banner Card -->
+                        <div class="relative bg-white p-3 rounded-3xl shadow-xl border border-slate-100 overflow-hidden group">
+                            <div class="aspect-[4/3] rounded-2xl overflow-hidden bg-slate-200 relative">
+                                <img src="WhatsApp Image 2026-07-21 at 13.57.36.jpeg" alt="Gedung TK Negeri 23 Buton" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" onerror="this.src='https://placehold.co/600x450/0284c7/ffffff?text=Gedung+TK+Negeri+23+Buton'">
+                                <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent flex items-end p-4">
+                                    <span class="text-white font-semibold text-sm drop-shadow"><i class="fa-solid fa-building-columns text-amber-400 mr-2"></i> Gedung & Halaman TK Negeri 23 Buton</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Floating Accent Card -->
+                        <div class="absolute -bottom-6 -left-6 bg-white p-3 rounded-2xl shadow-xl border border-slate-100 w-48 sm:w-56 hidden sm:block transform -rotate-3 hover:rotate-0 transition">
+                            <div class="aspect-video rounded-xl overflow-hidden bg-slate-100 mb-2">
+                                <img src="WhatsApp Image 2026-07-21 at 13.57.09.jpeg" alt="Kegiatan Kelas" class="w-full h-full object-cover" onerror="this.src='https://placehold.co/300x200/f59e0b/ffffff?text=Makan+Bersama'">
+                            </div>
+                            <p class="text-xs font-bold text-slate-800 text-center"><i class="fa-solid fa-heart text-red-500"></i> Pembentukan Karakter & Gizi</p>
+                        </div>
+
+                        <!-- Badge Overlay -->
+                        <div class="absolute -top-4 -right-4 bg-amber-400 text-slate-900 font-extrabold px-4 py-2 rounded-2xl shadow-lg text-xs flex items-center gap-2 rotate-6">
+                            <i class="fa-solid fa-award text-lg"></i> PAUD Berkualitas
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Quick Info Cards Section -->
+    <section class="py-8 bg-sky-600 text-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                
+                <div class="flex items-center gap-4 bg-white/10 p-4 rounded-2xl backdrop-blur-sm border border-white/20">
+                    <div class="w-12 h-12 bg-amber-400 text-slate-900 rounded-xl flex items-center justify-center font-bold text-xl shrink-0">
+                        <i class="fa-solid fa-map-location-dot"></i>
+                    </div>
+                    <div>
+                        <h4 class="font-bold text-amber-300 text-sm">Lokasi Strategis</h4>
+                        <p class="text-xs text-sky-100 mt-0.5">Jl. Poros Baubau - Pasarwajo, Desa Kaongkeongkea</p>
+                    </div>
+                </div>
+
+                <div class="flex items-center gap-4 bg-white/10 p-4 rounded-2xl backdrop-blur-sm border border-white/20">
+                    <div class="w-12 h-12 bg-amber-400 text-slate-900 rounded-xl flex items-center justify-center font-bold text-xl shrink-0">
+                        <i class="fa-solid fa-shapes"></i>
+                    </div>
+                    <div>
+                        <h4 class="font-bold text-amber-300 text-sm">Metode Belajar Sambil Bermain</h4>
+                        <p class="text-xs text-sky-100 mt-0.5">Mengasah Kreativitas & Motorik Halus/Kasar</p>
+                    </div>
+                </div>
+
+                <div class="flex items-center gap-4 bg-white/10 p-4 rounded-2xl backdrop-blur-sm border border-white/20">
+                    <div class="w-12 h-12 bg-amber-400 text-slate-900 rounded-xl flex items-center justify-center font-bold text-xl shrink-0">
+                        <i class="fa-solid fa-file-signature"></i>
+                    </div>
+                    <div>
+                        <h4 class="font-bold text-amber-300 text-sm">PPDB Mudah & Praktis</h4>
+                        <p class="text-xs text-sky-100 mt-0.5">Pendaftaran Online via Google Form Resmi</p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Profil & Visi Misi Section -->
+    <section id="profil" class="py-16 lg:py-24 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <span class="text-sky-600 font-bold tracking-widest text-xs uppercase bg-sky-50 px-3 py-1.5 rounded-full border border-sky-200">Mengenal Lebih Dekat</span>
+                <h2 class="font-display font-bold text-3xl sm:text-4xl text-slate-900 mt-3">Profil TK Negeri 23 Buton</h2>
+                <p class="text-slate-600 mt-3 text-base">
+                    Satuan Pendidikan Anak Usia Dini (PAUD) Negeri yang berdedikasi melayani masyarakat Desa Kaongkeongkea dan sekitarnya di Kecamatan Pasarwajo.
+                </p>
+            </div>
+
+            <div class="grid lg:grid-cols-2 gap-12 items-center">
+                <!-- Profile Description -->
+                <div class="space-y-6">
+                    <div class="bg-sky-50 p-6 rounded-3xl border border-sky-100">
+                        <h3 class="font-display font-bold text-2xl text-slate-900 mb-3 flex items-center gap-2">
+                            <i class="fa-solid fa-school-flag text-sky-600"></i> Tentang Sekolah Kami
+                        </h3>
+                        <p class="text-slate-600 leading-relaxed text-sm sm:text-base">
+                            TK Negeri 23 Buton berdiri kokoh dengan fasilitas gedung yang bersih, halaman aman berpagar, dan dikelilingi pemandangan alam yang indah di Desa Kaongkeongkea. Kami merancang suasana belajar yang hangat dan ceria agar anak merasa gembira dan percaya diri dalam bereksplorasi.
+                        </p>
+                    </div>
+
+                    <!-- Visi & Misi Box -->
+                    <div class="grid sm:grid-cols-2 gap-4">
+                        <div class="bg-amber-50 p-5 rounded-2xl border border-amber-200">
+                            <div class="w-10 h-10 bg-amber-400 rounded-xl flex items-center justify-center text-slate-900 font-bold mb-3">
+                                <i class="fa-solid fa-eye"></i>
+                            </div>
+                            <h4 class="font-bold text-slate-900 text-lg mb-1">Visi Utama</h4>
+                            <p class="text-xs text-slate-600 leading-relaxed">
+                                Mewujudkan anak usia dini yang beriman, berakhlak mulia, cerdas, kreatif, mandiri, dan siap melangkah ke jenjang pendidikan selanjutnya.
+                            </p>
+                        </div>
+
+                        <div class="bg-emerald-50 p-5 rounded-2xl border border-emerald-200">
+                            <div class="w-10 h-10 bg-emerald-500 rounded-xl flex items-center justify-center text-white font-bold mb-3">
+                                <i class="fa-solid fa-bullseye"></i>
+                            </div>
+                            <h4 class="font-bold text-slate-900 text-lg mb-1">Misi Sekolah</h4>
+                            <ul class="text-xs text-slate-600 space-y-1.5 list-disc list-inside">
+                                <li>Menanamkan nilai agama & budi pekerti.</li>
+                                <li>Pembelajaran berbasis mainan edukatif.</li>
+                                <li>Menumbuhkan kemandirian & kreativitas.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Photo Showcase (Interior Classroom) -->
+                <div class="relative">
+                    <div class="bg-slate-100 p-4 rounded-3xl shadow-lg border border-slate-200">
+                        <img src="WhatsApp Image 2026-07-21 at 13.57.09.jpeg" alt="Suasana Kelas TK Negeri 23 Buton" class="rounded-2xl w-full object-cover shadow-sm" onerror="this.src='https://placehold.co/600x400/0284c7/ffffff?text=Suasana+Kelas+Ceria'">
+                        <div class="mt-4 bg-white p-4 rounded-xl border border-slate-100 flex items-center justify-between">
+                            <div>
+                                <h5 class="font-bold text-slate-800 text-sm">Ruang Kelas Penuh Warna</h5>
+                                <p class="text-xs text-slate-500">Dilengkapi hiasan edukatif dan meja belajar ramah anak</p>
+                            </div>
+                            <span class="bg-emerald-100 text-emerald-800 text-xs font-bold px-3 py-1 rounded-full"><i class="fa-solid fa-smile"></i> Nyaman</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Galeri & Quality of Education Section -->
+    <section id="kegiatan" class="py-16 lg:py-24 bg-slate-50 border-t border-slate-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <span class="text-amber-600 font-bold tracking-widest text-xs uppercase bg-amber-100 px-3 py-1.5 rounded-full border border-amber-300">Bukti Kualitas Pembelajaran</span>
+                <h2 class="font-display font-bold text-3xl sm:text-4xl text-slate-900 mt-3">Kegiatan & Sarana Pembelajaran</h2>
+                <p class="text-slate-600 mt-3 text-base">
+                    Dokumentasi nyata aktivitas belajar, kreativitas, hingga pembiasaan karakter murid di TK Negeri 23 Buton.
+                </p>
+            </div>
+
+            <!-- Photo Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                
+                <!-- Card 1: Gedung Sekolah -->
+                <div class="bg-white rounded-3xl overflow-hidden shadow-md border border-slate-200 flex flex-col group hover:shadow-xl transition duration-300">
+                    <div class="aspect-[4/3] relative overflow-hidden bg-slate-100">
+                        <img src="WhatsApp Image 2026-07-21 at 13.57.36.jpeg" alt="Gedung TK Negeri 23 Buton" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" onerror="this.src='https://placehold.co/400x300/0284c7/ffffff?text=Gedung+Utama'">
+                        <div class="absolute top-3 left-3 bg-sky-600 text-white text-xs font-bold px-2.5 py-1 rounded-lg shadow">
+                            Fasilitas
+                        </div>
+                    </div>
+                    <div class="p-5 flex-1 flex flex-col justify-between">
+                        <div>
+                            <h3 class="font-bold text-slate-900 text-lg mb-2 group-hover:text-sky-600 transition">Gedung & Halaman Aman</h3>
+                            <p class="text-xs text-slate-600 leading-relaxed">
+                                Gedung beratap biru khas dengan pagar pengaman merah-putih di pinggir jalan poros Kaongkeongkea yang aman, rapi, dan mudah dijangkau.
+                            </p>
+                        </div>
+                        <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-xs text-slate-500">
+                            <span><i class="fa-solid fa-shield-halved text-emerald-500"></i> Lingkungan Kondusif</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 2: Pembiasaan Makanan Sehat -->
+                <div class="bg-white rounded-3xl overflow-hidden shadow-md border border-slate-200 flex flex-col group hover:shadow-xl transition duration-300">
+                    <div class="aspect-[4/3] relative overflow-hidden bg-slate-100">
+                        <img src="WhatsApp Image 2026-07-21 at 13.57.09.jpeg" alt="Makan Sehat Bersama" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" onerror="this.src='https://placehold.co/400x300/f59e0b/ffffff?text=Makan+Sehat'">
+                        <div class="absolute top-3 left-3 bg-amber-500 text-slate-900 text-xs font-bold px-2.5 py-1 rounded-lg shadow">
+                            Karakter & Gizi
+                        </div>
+                    </div>
+                    <div class="p-5 flex-1 flex flex-col justify-between">
+                        <div>
+                            <h3 class="font-bold text-slate-900 text-lg mb-2 group-hover:text-amber-600 transition">Pembiasaan Makanan Sehat</h3>
+                            <p class="text-xs text-slate-600 leading-relaxed">
+                                Program makan bersama dan edukasi gizi seimbang untuk melatih kemandirian, doa sebelum makan, serta kebersamaan antar murid.
+                            </p>
+                        </div>
+                        <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-xs text-slate-500">
+                            <span><i class="fa-solid fa-utensils text-amber-500"></i> Budaya Sehat</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 3: Menggambar & Mewarnai -->
+                <div class="bg-white rounded-3xl overflow-hidden shadow-md border border-slate-200 flex flex-col group hover:shadow-xl transition duration-300">
+                    <div class="aspect-[4/3] relative overflow-hidden bg-slate-100">
+                        <img src="WhatsApp Image 2026-07-21 at 13.56.35.jpeg" alt="Kegiatan Menggambar Dan Mewarnai" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" onerror="this.src='https://placehold.co/400x300/10b981/ffffff?text=Mewarnai'">
+                        <div class="absolute top-3 left-3 bg-emerald-600 text-white text-xs font-bold px-2.5 py-1 rounded-lg shadow">
+                            Kreativitas
+                        </div>
+                    </div>
+                    <div class="p-5 flex-1 flex flex-col justify-between">
+                        <div>
+                            <h3 class="font-bold text-slate-900 text-lg mb-2 group-hover:text-emerald-600 transition">Seni Menggambar & Warna</h3>
+                            <p class="text-xs text-slate-600 leading-relaxed">
+                                Anak-anak mengenakan seragam kebanggaan belajar bekerja sama, berbagi pensil warna, dan mengekspresikan imajinasi seni secara bebas.
+                            </p>
+                        </div>
+                        <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-xs text-slate-500">
+                            <span><i class="fa-solid fa-palette text-emerald-500"></i> Motorik Halus</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 4: APE & Literasi Dini -->
+                <div class="bg-white rounded-3xl overflow-hidden shadow-md border border-slate-200 flex flex-col group hover:shadow-xl transition duration-300">
+                    <div class="aspect-[4/3] relative overflow-hidden bg-slate-100">
+                        <img src="WhatsApp Image 2026-07-21 at 13.56.34.jpeg" alt="Mainan Edukatif Kayu" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" onerror="this.src='https://placehold.co/400x300/ef4444/ffffff?text=APE+Edukasi'">
+                        <div class="absolute top-3 left-3 bg-rose-600 text-white text-xs font-bold px-2.5 py-1 rounded-lg shadow">
+                            Literasi & Numerasi
+                        </div>
+                    </div>
+                    <div class="p-5 flex-1 flex flex-col justify-between">
+                        <div>
+                            <h3 class="font-bold text-slate-900 text-lg mb-2 group-hover:text-rose-600 transition">Mainan Edukatif Kayu (APE)</h3>
+                            <p class="text-xs text-slate-600 leading-relaxed">
+                                Pengenalan huruf, angka, bentuk geometri, dan susunan puzzle kayu berkualitas tinggi untuk menstimulasi daya pikir logika sejak dini.
+                            </p>
+                        </div>
+                        <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-xs text-slate-500">
+                            <span><i class="fa-solid fa-puzzle-piece text-rose-500"></i> Bermain & Belajar</span>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Keunggulan Program Section -->
+    <section id="keunggulan" class="py-16 lg:py-24 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <span class="text-emerald-600 font-bold tracking-widest text-xs uppercase bg-emerald-50 px-3 py-1.5 rounded-full border border-emerald-200">Alasan Memilih Kami</span>
+                <h2 class="font-display font-bold text-3xl sm:text-4xl text-slate-900 mt-3">Keunggulan TK Negeri 23 Buton</h2>
+                <p class="text-slate-600 mt-3 text-base">
+                    Kami memadukan pendidikan karakter islami/nasionalis, sarana edukasi lengkap, dan suasana penuh kehangatan.
+                </p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8">
+                
+                <div class="bg-slate-50 p-8 rounded-3xl border border-slate-200 hover:border-sky-300 transition">
+                    <div class="w-14 h-14 bg-sky-100 text-sky-600 rounded-2xl flex items-center justify-center text-2xl mb-6 shadow-sm">
+                        <i class="fa-solid fa-graduation-cap"></i>
+                    </div>
+                    <h3 class="font-bold text-slate-900 text-xl mb-3">Kurikulum Merdeka PAUD</h3>
+                    <p class="text-slate-600 text-sm leading-relaxed">
+                        Dirancang sesuai tingkat perkembangan anak dengan metode pembelajaran yang menyenangkan, berpusat pada minat dan potensi unik masing-masing murid.
+                    </p>
+                </div>
+
+                <div class="bg-slate-50 p-8 rounded-3xl border border-slate-200 hover:border-amber-300 transition">
+                    <div class="w-14 h-14 bg-amber-100 text-amber-600 rounded-2xl flex items-center justify-center text-2xl mb-6 shadow-sm">
+                        <i class="fa-solid fa-cubes"></i>
+                    </div>
+                    <h3 class="font-bold text-slate-900 text-xl mb-3">Alat Peraga Edukatif Lengkap</h3>
+                    <p class="text-slate-600 text-sm leading-relaxed">
+                        Dilengkapi puzzle kayu, kartu huruf/angka, alat mewarnai, serta arena ketangkasan motorik halus dan kasar di dalam maupun luar ruangan.
+                    </p>
+                </div>
+
+                <div class="bg-slate-50 p-8 rounded-3xl border border-slate-200 hover:border-emerald-300 transition">
+                    <div class="w-14 h-14 bg-emerald-100 text-emerald-600 rounded-2xl flex items-center justify-center text-2xl mb-6 shadow-sm">
+                        <i class="fa-solid fa-heart-pulse"></i>
+                    </div>
+                    <h3 class="font-bold text-slate-900 text-xl mb-3">Lingkungan Asri & Ramah Anak</h3>
+                    <p class="text-slate-600 text-sm leading-relaxed">
+                        Terletak di Desa Kaongkeongkea dengan lingkungan pegunungan hijau yang segar, jauh dari kebisingan kota besar sehingga anak fokus belajar.
+                    </p>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- PPDB Section (Google Form Integration) -->
+    <section id="ppdb" class="py-16 lg:py-24 bg-gradient-to-br from-sky-900 via-blue-900 to-slate-900 text-white relative overflow-hidden">
+        
+        <!-- Background Decorative Elements -->
+        <div class="absolute -top-24 -right-24 w-96 h-96 rounded-full bg-sky-500/10 blur-3xl"></div>
+        <div class="absolute -bottom-24 -left-24 w-96 h-96 rounded-full bg-amber-500/10 blur-3xl"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid lg:grid-cols-12 gap-12 items-center">
+                
+                <!-- Info Syarat & Ketentuan -->
+                <div class="lg:col-span-5 space-y-6">
+                    <span class="bg-amber-400 text-slate-900 font-extrabold text-xs px-3.5 py-1.5 rounded-full uppercase tracking-wider">
+                        Penerimaan Peserta Didik Baru
+                    </span>
+                    
+                    <h2 class="font-display font-bold text-3xl sm:text-5xl leading-tight">
+                        Pendaftaran Murid Baru Lebih Praktis via <span class="text-amber-400 underline decoration-sky-400">Google Form</span>
+                    </h2>
+                    
+                    <p class="text-sky-100 text-sm sm:text-base leading-relaxed">
+                        Orang tua/wali murid dapat mengisi formulir pendaftaran secara online tanpa perlu bolak-balik ke sekolah. Isi data dari HP atau laptop Anda secara langsung.
+                    </p>
+
+                    <!-- Steps List -->
+                    <div class="space-y-4 pt-2">
+                        <div class="flex items-start gap-4">
+                            <div class="w-8 h-8 rounded-xl bg-amber-400 text-slate-900 font-bold flex items-center justify-center shrink-0">1</div>
+                            <div>
+                                <h4 class="font-bold text-white text-sm">Klik Tombol Formulir</h4>
+                                <p class="text-xs text-sky-200">Akses Google Form resmi pendaftaran TK Negeri 23 Buton.</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start gap-4">
+                            <div class="w-8 h-8 rounded-xl bg-amber-400 text-slate-900 font-bold flex items-center justify-center shrink-0">2</div>
+                            <div>
+                                <h4 class="font-bold text-white text-sm">Isi Identitas Calon Murid</h4>
+                                <p class="text-xs text-sky-200">Nama lengkap, tanggal lahir, nama orang tua/wali, serta nomor WhatsApp aktif.</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start gap-4">
+                            <div class="w-8 h-8 rounded-xl bg-amber-400 text-slate-900 font-bold flex items-center justify-center shrink-0">3</div>
+                            <div>
+                                <h4 class="font-bold text-white text-sm">Konfirmasi via WhatsApp</h4>
+                                <p class="text-xs text-sky-200">Panitia PPDB akan mengonfirmasi status pendaftaran & jadwal orientasi.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Syarat Pendaftaran Card -->
+                    <div class="bg-white/10 backdrop-blur-md p-5 rounded-2xl border border-white/10 text-xs space-y-2 mt-4">
+                        <h5 class="font-bold text-amber-300 text-sm flex items-center gap-2">
+                            <i class="fa-solid fa-clipboard-check"></i> Dokumen Persyaratan (Dibawa Saat Orientasi):
+                        </h5>
+                        <ul class="list-disc list-inside text-sky-100 space-y-1">
+                            <li>Fotokopi Akta Kelahiran Anak (1 lembar)</li>
+                            <li>Fotokopi Kartu Keluarga (KK) (1 lembar)</li>
+                            <li>Pas Foto Anak Ukuran 3x4 (2 lembar)</li>
+                            <li>Usia Minimal 4 - 6 Tahun</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Google Form Container Card & Direct Launch Option -->
+                <div class="lg:col-span-7">
+                    <div class="bg-white text-slate-800 p-6 sm:p-8 rounded-3xl shadow-2xl border border-sky-100 relative">
+                        <div class="flex items-center justify-between pb-6 border-b border-slate-100 mb-6">
+                            <div>
+                                <h3 class="font-display font-bold text-2xl text-slate-900">Formulir PPDB Online</h3>
+                                <p class="text-xs text-slate-500 mt-1">TK Negeri 23 Buton - Tahun Ajaran Baru</p>
+                            </div>
+                            <span class="w-10 h-10 bg-amber-100 text-amber-700 rounded-xl flex items-center justify-center font-bold">
+                                <i class="fa-brands fa-google text-lg"></i>
+                            </span>
+                        </div>
+
+                        <!-- Preview / Embedded Google Form Simulated Frame & Direct Link -->
+                        <div class="space-y-6">
+                            
+                            <!-- Callout Box -->
+                            <div class="bg-amber-50 border border-amber-200 p-4 rounded-2xl flex items-center gap-4">
+                                <div class="w-10 h-10 bg-amber-400 text-slate-900 rounded-xl flex items-center justify-center font-bold text-xl shrink-0">
+                                    <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                                </div>
+                                <div class="flex-1">
+                                    <h4 class="font-bold text-slate-900 text-sm">Formulir Pendaftaran Resmi Online</h4>
+                                    <p class="text-xs text-slate-600">Isi formulir langsung di bawah atau buka dalam tampilan penuh Google Form.</p>
+                                </div>
+                            </div>
+
+                            <!-- Primary Button Google Form -->
+                            <a id="googleFormLinkBtn" href="https://docs.google.com/forms/d/e/1FAIpQLSdKHCwmsdEk940IzowPZ8usefcjc4NAln20PooxuADNaZKwjg/viewform?usp=publish-editor" target="_blank" rel="noopener noreferrer" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold py-4 px-6 rounded-2xl shadow-lg shadow-emerald-200 transition transform hover:-translate-y-0.5 flex items-center justify-center gap-3 text-lg">
+                                <i class="fa-brands fa-google"></i> Buka Google Form di Tab Baru
+                            </a>
+
+                            <!-- Embedded Google Form Frame -->
+                            <div class="mt-4 rounded-2xl overflow-hidden border border-slate-200 shadow-inner bg-slate-50">
+                                <iframe 
+                                    src="https://docs.google.com/forms/d/e/1FAIpQLSdKHCwmsdEk940IzowPZ8usefcjc4NAln20PooxuADNaZKwjg/viewform?embedded=true" 
+                                    width="100%" 
+                                    height="600" 
+                                    frameborder="0" 
+                                    marginheight="0" 
+                                    marginwidth="0"
+                                    class="w-full border-0">
+                                    Memuat formulir...
+                                </iframe>
+                            </div>
+
+                            <!-- Interactive Quick Form Option -->
+                            <div class="pt-4 border-t border-slate-100">
+                                <h4 class="font-bold text-slate-800 text-sm mb-3 flex items-center gap-2">
+                                    <i class="fa-solid fa-bolt text-amber-500"></i> Atau Bantuan Pendaftaran via WhatsApp:
+                                </h4>
+
+                                <form id="whatsappForm" class="space-y-3">
+                                    <div>
+                                        <label class="block text-xs font-semibold text-slate-700 mb-1">Nama Lengkap Anak</label>
+                                        <input type="text" id="namaAnak" required placeholder="Contoh: Muhammad Rizky" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-xs focus:ring-2 focus:ring-sky-500 focus:outline-none">
+                                    </div>
+
+                                    <div class="grid grid-cols-2 gap-3">
+                                        <div>
+                                            <label class="block text-xs font-semibold text-slate-700 mb-1">Tanggal Lahir</label>
+                                            <input type="date" id="tglLahir" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-xs focus:ring-2 focus:ring-sky-500 focus:outline-none">
+                                        </div>
+                                        <div>
+                                            <label class="block text-xs font-semibold text-slate-700 mb-1">Jenis Kelamin</label>
+                                            <select id="jk" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-xs focus:ring-2 focus:ring-sky-500 focus:outline-none">
+                                                <option value="Laki-laki">Laki-laki</option>
+                                                <option value="Perempuan">Perempuan</option>
+                                            </select>
+                                        </div>
+                                    </div>
+
+                                    <div>
+                                        <label class="block text-xs font-semibold text-slate-700 mb-1">Nama Orang Tua / Wali</label>
+                                        <input type="text" id="namaOrtu" required placeholder="Contoh: Ibu Fatimah" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-xs focus:ring-2 focus:ring-sky-500 focus:outline-none">
+                                    </div>
+
+                                    <div>
+                                        <label class="block text-xs font-semibold text-slate-700 mb-1">Alamat Rumah (Desa/RT/RW)</label>
+                                        <input type="text" id="alamatOrtu" required placeholder="Desa Kaongkeongkea, Pasarwajo" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-xs focus:ring-2 focus:ring-sky-500 focus:outline-none">
+                                    </div>
+
+                                    <button type="submit" class="w-full bg-sky-600 hover:bg-sky-700 text-white font-bold py-3 rounded-xl transition text-xs shadow flex items-center justify-center gap-2">
+                                        <i class="fa-brands fa-whatsapp text-lg"></i> Kirim Pendaftaran via WhatsApp
+                                    </button>
+                                </form>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Kontak & Lokasi Section -->
+    <section id="kontak" class="py-16 lg:py-24 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <span class="text-sky-600 font-bold tracking-widest text-xs uppercase bg-sky-50 px-3 py-1.5 rounded-full border border-sky-200">Informasi Alamat</span>
+                <h2 class="font-display font-bold text-3xl sm:text-4xl text-slate-900 mt-3">Lokasi & Kontak Kami</h2>
+                <p class="text-slate-600 mt-3 text-base">
+                    Silakan berkunjung langsung atau hubungi kami untuk informasi seputar pendaftaran murid baru.
+                </p>
+            </div>
+
+            <div class="grid lg:grid-cols-12 gap-8 items-start">
+                
+                <!-- Contact Info Card -->
+                <div class="lg:col-span-5 bg-slate-50 p-8 rounded-3xl border border-slate-200 space-y-6">
+                    <div class="flex items-start gap-4">
+                        <div class="w-12 h-12 bg-sky-600 text-white rounded-2xl flex items-center justify-center text-xl shrink-0 shadow-md">
+                            <i class="fa-solid fa-location-dot"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-slate-900 text-base">Alamat Lengkap</h4>
+                            <p class="text-slate-600 text-xs sm:text-sm mt-1 leading-relaxed">
+                                Jalan Poros Baubau - Pasarwajo, Desa Kaongkeongkea, Kecamatan Pasarwajo, Kabupaten Buton, Sulawesi Tenggara.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="flex items-start gap-4">
+                        <div class="w-12 h-12 bg-amber-500 text-slate-900 rounded-2xl flex items-center justify-center text-xl shrink-0 shadow-md">
+                            <i class="fa-solid fa-clock"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-slate-900 text-base">Jam Operasional Belajar</h4>
+                            <p class="text-slate-600 text-xs sm:text-sm mt-1">
+                                Senin - Sabtu: 07.30 - 11.00 WITA<br>
+                                <span class="text-emerald-600 font-semibold">Minggu & Hari Libur Nasional: Tutup</span>
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="flex items-start gap-4">
+                        <div class="w-12 h-12 bg-emerald-600 text-white rounded-2xl flex items-center justify-center text-xl shrink-0 shadow-md">
+                            <i class="fa-brands fa-whatsapp"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-slate-900 text-base">Kontak WhatsApp / HP</h4>
+                            <p class="text-slate-600 text-xs sm:text-sm mt-1">
+                                Panitia PPDB: <a href="https://wa.me/6281234567890" target="_blank" class="text-emerald-600 font-bold hover:underline">+62 812-3456-7890</a>
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Custom Google Form Link Helper Box -->
+                    <div class="p-4 bg-sky-50 rounded-2xl border border-sky-200">
+                        <h5 class="font-bold text-sky-900 text-xs mb-1"><i class="fa-solid fa-gear text-sky-600"></i> Pengaturan Link Google Form</h5>
+                        <p class="text-xs text-sky-800 leading-relaxed">
+                            Kepala Sekolah / Admin TK Negeri 23 Buton dapat dengan mudah mengganti link Google Form pada tombol pendaftaran dengan link formulir asli Anda.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Google Maps Embed Representation -->
+                <div class="lg:col-span-7 bg-slate-200 rounded-3xl overflow-hidden h-[380px] shadow-md relative border border-slate-300">
+                    <iframe 
+                        title="Peta Lokasi TK Negeri 23 Buton"
+                        src="https://maps.google.com/maps?q=Kaongkeongkea%20Pasarwajo%20Buton&t=&z=14&ie=UTF8&iwloc=&output=embed" 
+                        class="w-full h-full border-0" 
+                        allowfullscreen="" 
+                        loading="lazy">
+                    </iframe>
+                    <div class="absolute bottom-4 left-4 right-4 bg-white/90 backdrop-blur-md p-3 rounded-2xl shadow-lg border border-white/50 text-xs flex items-center justify-between">
+                        <span class="font-bold text-slate-800"><i class="fa-solid fa-map-pin text-red-500 mr-1.5"></i> TK Negeri 23 Buton (Desa Kaongkeongkea)</span>
+                        <a href="https://maps.google.com/maps?q=Kaongkeongkea+Pasarwajo+Buton" target="_blank" class="bg-sky-600 text-white font-bold px-3 py-1.5 rounded-xl hover:bg-sky-700 transition">Buka di Maps</a>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-slate-900 text-slate-400 py-12 border-t border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row items-center justify-between gap-6">
+                
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 bg-sky-600 text-white rounded-xl flex items-center justify-center font-bold">
+                        <i class="fa-solid fa-child-reaching text-xl"></i>
+                    </div>
+                    <div>
+                        <span class="font-display font-bold text-lg text-white block">TK NEGERI 23 BUTON</span>
+                        <span class="text-xs text-slate-400">Jalan Poros Baubau - Pasarwajo, Desa Kaongkeongkea</span>
+                    </div>
+                </div>
+
+                <div class="flex flex-wrap justify-center gap-6 text-xs font-semibold text-slate-300">
+                    <a href="#beranda" class="hover:text-amber-400 transition">Beranda</a>
+                    <a href="#profil" class="hover:text-amber-400 transition">Profil</a>
+                    <a href="#kegiatan" class="hover:text-amber-400 transition">Galeri Kegiatan</a>
+                    <a href="#ppdb" class="hover:text-amber-400 transition">PPDB Online</a>
+                    <a href="#kontak" class="hover:text-amber-400 transition">Kontak</a>
+                </div>
+
+            </div>
+
+            <div class="mt-8 pt-8 border-t border-slate-800 text-center text-xs text-slate-500 flex flex-col sm:flex-row justify-between items-center gap-2">
+                <p>&copy; 2026 TK Negeri 23 Buton. Semua Hak Dilindungi.</p>
+                <p>Desa Kaongkeongkea, Kecamatan Pasarwajo, Kabupaten Buton</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript Section -->
+    <script>
+        // Mobile Navigation Toggle
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // Close mobile menu when clicking nav links
+        const mobileNavLinks = mobileMenu.querySelectorAll('a');
+        mobileNavLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+
+        // WhatsApp Quick Form Handler
+        const whatsappForm = document.getElementById('whatsappForm');
+        whatsappForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const namaAnak = document.getElementById('namaAnak').value;
+            const tglLahir = document.getElementById('tglLahir').value;
+            const jk = document.getElementById('jk').value;
+            const namaOrtu = document.getElementById('namaOrtu').value;
+            const alamatOrtu = document.getElementById('alamatOrtu').value;
+
+            const text = `Halo Admin PPDB TK Negeri 23 Buton,%0A%0ASaya ingin mendaftarkan calon murid baru:%0A- *Nama Anak*: ${namaAnak}%0A- *Tanggal Lahir*: ${tglLahir}%0A- *Jenis Kelamin*: ${jk}%0A- *Nama Ortu/Wali*: ${namaOrtu}%0A- *Alamat*: ${alamatOrtu}%0A%0AMohon informasi langkah selanjutnya. Terima kasih!`;
+
+            // Open WhatsApp with prefilled message
+            window.open(`https://wa.me/6281234567890?text=${text}`, '_blank');
+        });
+    </script>
+</body>
+</html>
